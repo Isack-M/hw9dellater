@@ -159,7 +159,7 @@ public class WebUserController {
 
     @GetMapping(value = "/webUser/delete", params = {
             "userId" }, produces = "application/json")
-    public String deleteById(@RequestParam("userId") String deleteUserId) {
+    public String delete(@RequestParam("userId") String deleteUserId) {
         StringData sd = new StringData();
         if (deleteUserId == null) {
             sd.errorMsg = "Error: URL must be user/delete?userId=xx, where " +

@@ -204,4 +204,46 @@ public class DbMods {
         return errorMsgs;
     } // update
 
+    
+    public static StringData delete(DbConn dbc, String exoticFishId) {
+
+        StringData sd = new StringData();
+
+        if (exoticFishId == null) {
+            sd.errorMsg = "model.exoticFish.DbMods.delete: " +
+                    "cannot delete exotic_fish record because 'exoticFishId' is null";
+            return sd;
+        }
+
+        sd.errorMsg = dbc.getErr();
+        if (sd.errorMsg.length() > 0) { // cannot proceed, db error
+            return sd;
+        }
+
+        try {
+
+            String sql = "DELETE FROM exotic_fish WHERE exotic_fish_id = ?";
+
+            // Compile the SQL (checking for syntax errors against the connected DB).
+            PreparedStatement pStatement = dbc.getConn().prepareStatement(sql);
+
+            // Encode string values into the prepared statement.
+            pStatement.setString(1, exoticFishId);
+
+            int numRowsDeleted = pStatement.executeUpdate();
+
+            if (numRowsDeleted == 0) {
+                sd.errorMsg = "Record not deleted - there was no record with exotic_fish_id " + exoticFishId;
+            } else if (numRowsDeleted > 1) {
+                sd.errorMsg = "Programmer Error: > 1 record deleted. Did you forget the WHERE clause?";
+            }
+
+        } catch (Exception e) {
+            sd.errorMsg = "Exception thrown in model.exoticFish.DbMods.delete(): " + e.getMessage();
+        }
+
+        return sd;
+    }
+
+
 }
