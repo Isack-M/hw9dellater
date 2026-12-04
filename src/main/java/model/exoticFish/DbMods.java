@@ -210,8 +210,7 @@ public class DbMods {
         StringData sd = new StringData();
 
         if (exoticFishId == null) {
-            sd.errorMsg = "model.exoticFish.DbMods.delete: " +
-                    "cannot delete exotic_fish record because 'exoticFishId' is null";
+            sd.errorMsg = "Cannot delete: no exotic fish id was provided.";
             return sd;
         }
 

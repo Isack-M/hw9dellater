@@ -324,8 +324,7 @@ public class DbMods {
         StringData sd = new StringData();
 
         if (userId == null) {
-            sd.errorMsg = "modelwebUser.DbMods.delete: " +
-                    "cannot delete web_user record because 'userId' is null";
+            sd.errorMsg = "Cannot delete: no user id was provided.";
             return sd;
         }
 

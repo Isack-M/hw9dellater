@@ -3,6 +3,7 @@
 .modalStyle {
     position:fixed;
     z-index: 4; /* make sure it's on top */
+    color:black;
 
     max-height: 200px;
     overflow-y: auto; /* Enable vertical scroll if needed */

@@ -113,7 +113,7 @@ public class ExoticFishController {
         StringData sd = new StringData();
 
         if (deleteExoticFishId == null) {
-            sd.errorMsg = "Error: URL must be exoticFish/delete?exoticFishId=xx, where " +
+            sd.errorMsg = "Error: URL must be exoticFish/delete?id=xx, where " +
                     "xx is the exotic_fish_id of the exotic fish record to be deleted.";
         } else {
             DbConn dbc = new DbConn();

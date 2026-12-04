@@ -55,6 +55,9 @@ function BlogR() {
 
             <h3>HW 9 Update</h3>
             <p>This module was fairly simple. The hardest part was probably making sure that all the ajax calls were properly loading because I had some things named differently in my lab 9 code. The easiest part was implementing the RequestMappings for update and getById thanks to the work we did in Lab 9. </p>
+        
+            <h3>HW 10 Delete</h3>
+            <p>The sample code giving the delete API and modal files made working on this module a lot easier. The hardest part was making the deleteUser function for both tables. I had to make sure that the row was deleted from both the full list and filtered list. Using the modal window was also very valuable.</p>     
         </div>
     );
 }

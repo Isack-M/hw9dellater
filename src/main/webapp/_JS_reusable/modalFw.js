@@ -98,7 +98,7 @@ var modalFw = {};
         // add ok button into button area
         var okButton = document.createElement("INPUT");
         okButton.setAttribute("type", "button");
-        okButton.setAttribute("value", "OK");
+        okButton.setAttribute("value", "YES");
         okButton.className = "close";
         okButton.onclick = function () {
             //this.parentNode.parentNode.parentNode.style.visibility = "hidden"; // make modal window invisible
