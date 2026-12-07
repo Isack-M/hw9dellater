@@ -91,6 +91,26 @@ const UserFilterSortTable = () => {
         window.location.hash = "#/userInsert";
     }
 
+    function deleteUser(userObj) {
+        modalFw.confirm("Do you really want to delete " + userObj.userEmail + "?", function () {
+            ajax_alt(
+                "webUser/delete?userId=" + encodeURIComponent(userObj.webUserId),
+                function (obj) {
+                    if (obj.errorMsg.length > 0) {
+                        modalFw.alert(obj.errorMsg);  
+                    } else {
+                        setDbList(dbList.filter(u => u.webUserId !== userObj.webUserId));
+                        setFilteredList(filteredList.filter(u => u.webUserId !== userObj.webUserId));
+                        modalFw.snackBar("User " + userObj.userEmail + " was deleted.", 3000);
+                    }
+                },
+                function (msg) {
+                    modalFw.alert("Could not delete: " + msg);
+                }
+            );
+        });
+    }
+
     if (isLoading) {
         console.log("initial rendering, Data not ready yet...");
         return <div> Loading... </div>
@@ -123,6 +143,7 @@ const UserFilterSortTable = () => {
                 <thead>
                     <tr>
                         <th></th>
+                        <th></th>
                         <th onClick={() => sortByProp("userEmail", "text")}>
                             <img src="icons/dark/blackDownSort.png" />Email
                         </th>
@@ -147,6 +168,10 @@ const UserFilterSortTable = () => {
                                     <a href={'#/userUpdate/:' + listObj.webUserId}>
                                         <img src="icons/more_icons/edit.png" />
                                     </a>
+                                </td>
+                                <td className="textAlignCenter">
+                                    <img src="icons/more_icons/delete.png" style={{ cursor: 'pointer' }}
+                                        onClick={() => deleteUser(listObj)} />
                                 </td>
                                 <td>{listObj.userEmail}</td>
                                 <td className="shadowImage textAlignCenter"><img src={listObj.userImage} /></td>

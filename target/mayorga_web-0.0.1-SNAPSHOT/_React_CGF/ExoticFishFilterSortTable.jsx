@@ -91,6 +91,24 @@ const ExoticFishFilterSortTable = () => {
         window.location.hash = "#/fishInsert";
     }
 
+    function deleteFish(fishObj) {
+        modalFw.confirm("Do you really want to delete " + fishObj.fishspecies_name + "?", function () {
+            ajax_alt(
+                "exoticFish/delete?id=" + encodeURIComponent(fishObj.exotic_fish_id),
+                function (obj) {
+                    if (obj.errorMsg.length > 0) {
+                        modalFw.alert(obj.errorMsg);
+                    } else {
+                        setDbList(dbList.filter(f => f.exotic_fish_id !== fishObj.exotic_fish_id));
+                        setFilteredList(filteredList.filter(f => f.exotic_fish_id !== fishObj.exotic_fish_id));
+                        modalFw.snackBar("Fish " + fishObj.fishspecies_name + " was deleted.", 3000);
+                    }
+                },
+                function (msg) { modalFw.alert("Could not delete: " + msg); }
+            );
+        });
+    }
+
     if (isLoading) {
         console.log("initial rendering, Data not ready yet...");
         return <div> Loading... </div>
@@ -123,6 +141,7 @@ const ExoticFishFilterSortTable = () => {
                 <thead>
                     <tr>
                         <th></th>
+                        <th></th>
                         <th onClick={() => sortByProp("fishspecies_name", "text")}>
                             <img src="icons/dark/blackDownSort.png" />Species
                         </th>
@@ -151,6 +170,10 @@ const ExoticFishFilterSortTable = () => {
                                     <a href={'#/fishUpdate/:' + listObj.exotic_fish_id}>
                                         <img src="icons/more_icons/edit.png" style={{ cursor: 'pointer', width: '1.25rem' }} />
                                     </a>
+                                </td>
+                                <td className="textAlignCenter">
+                                    <img src="icons/more_icons/delete.png" style={{ cursor: 'pointer', width: '1.25rem' }}
+                                        onClick={() => deleteFish(listObj)} />
                                 </td>
                                 <td>{listObj.fishspecies_name}</td>
                                 <td className="shadowImage textAlignCenter"><img src={listObj.image} /></td>
