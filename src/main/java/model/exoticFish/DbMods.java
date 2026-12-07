@@ -31,7 +31,6 @@ public class DbMods {
         errorMsgs.fishspecies_name = Validate.stringMsg(inputData.fishspecies_name, 100, true);
         errorMsgs.image = Validate.stringMsg(inputData.image, 200, false);
         errorMsgs.species_population = Validate.integerMsg(inputData.species_population, false);
-        errorMsgs.species_population = Validate.integerMsg(inputData.species_population, false);
         if (errorMsgs.species_population.length() == 0 && inputData.species_population.length() > 0) {
             Integer pop = Validate.convertInteger(inputData.species_population);
             if (pop != null && pop < 0) {
@@ -39,7 +38,6 @@ public class DbMods {
             }
         }
         errorMsgs.depth_found = Validate.integerMsg(inputData.depth_found, false);
-        errorMsgs.habitat = Validate.stringMsg(inputData.habitat, 100, false);
         errorMsgs.habitat = Validate.stringMsg(inputData.habitat, 100, false);
         if (errorMsgs.habitat.length() == 0 && inputData.habitat.trim().length() > 0) {
             if (inputData.habitat.trim().matches("-?\\d+")) {
