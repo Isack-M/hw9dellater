@@ -192,6 +192,12 @@ public class DbMods {
 
         errorMsgs.birthday = Validate.dateMsg(inputData.birthday, false);
         errorMsgs.membershipFee = Validate.decimalMsg(inputData.membershipFee, false);
+        if (errorMsgs.membershipFee.length() == 0 && inputData.membershipFee.length() > 0) {
+            BigDecimal fee = Validate.convertDecimal(inputData.membershipFee);
+            if (fee != null && fee.compareTo(BigDecimal.ZERO) < 0) {
+                errorMsgs.membershipFee = "Membership fee cannot be negative";
+            }
+        }
         errorMsgs.userRoleId = Validate.integerMsg(inputData.userRoleId, true);
 
         return errorMsgs;
